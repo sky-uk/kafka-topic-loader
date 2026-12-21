@@ -3,6 +3,10 @@ set -euo pipefail
 
 phase=$1
 
+# sbt-ci-release only does a stable release when a CI tag env var is set, which Jenkins doesn't do
+CI_COMMIT_TAG=$(git describe --tags --exact-match 2>/dev/null || true)
+export CI_COMMIT_TAG
+
 if [[ -n "${SBT_MAVEN_MIRROR_URL:-}" ]]; then
   sbt_repositories=$(mktemp)
   trap 'rm -f "${sbt_repositories}"' EXIT
