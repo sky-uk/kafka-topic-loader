@@ -9,7 +9,7 @@ modules:
     directory: /
     pipelineShape: buildOnly
 
-defaultTaskExecution: 'sbt ${phase}'
+defaultTaskExecution: './scripts/defaultExecution.sh ${phase}'
 
 defaultNodes:
   prBuild: l-asdf
