@@ -64,4 +64,5 @@ addCommandAlias("runFix", "scalafixAll OrganizeImports; scalafixAll")
 addCommandAlias("checkFmt", "scalafmtCheckAll; scalafmtSbtCheck")
 addCommandAlias("runFmt", "scalafmtAll; scalafmtSbt")
 
-addCommandAlias("ciBuild", "checkFmt; checkFix; +test")
+addCommandAlias("prBuild", "checkFmt; checkFix; +test")
+addCommandAlias("cdBuild", "prBuild")

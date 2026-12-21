@@ -1,0 +1,16 @@
+version: 2
+context: common
+triggering:
+  - master
+  - prs
+
+modules:
+  kafka-topic-loader:
+    directory: /
+    pipelineShape: buildOnly
+
+defaultTaskExecution: 'sbt ${phase}'
+
+defaultNodes:
+  prBuild: l-asdf
+  cdBuild: l-asdf
