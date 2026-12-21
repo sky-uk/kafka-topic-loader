@@ -10,7 +10,8 @@ if [[ "${phase}" == "cdBuild" ]]; then
     exit 1
   fi
 
-  if [[ -n "$(git status --porcelain)" ]]; then
+  checkout_status=$(git status --porcelain)
+  if [[ -n "${checkout_status}" ]]; then
     echo "Checkout is dirty, refusing to run cdBuild:" >&2
     git status --short >&2
     exit 1
