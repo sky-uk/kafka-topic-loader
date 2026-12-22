@@ -1,5 +1,7 @@
-lazy val scala3                 = "3.3.1"
-lazy val scala213               = "2.13.16"
+import org.typelevel.scalacoptions.ScalacOptions
+
+lazy val scala3                 = "3.3.9"
+lazy val scala213               = "2.13.18"
 lazy val supportedScalaVersions = List(scala3, scala213)
 lazy val scmUrl                 = "https://github.com/sky-uk/kafka-topic-loader"
 
@@ -23,6 +25,7 @@ semanticdbEnabled  := true
 semanticdbVersion  := scalafixSemanticdb.revision
 
 tpolecatScalacOptions ++= Set(ScalacOptions.source3)
+Test / tpolecatExcludeOptions += ScalacOptions.warnNonUnitStatement
 
 scalacOptions ++= (CrossVersion.partialVersion(scalaVersion.value) match {
   case Some((2, 13)) => Seq("-Xsource-features:case-apply-copy-access")

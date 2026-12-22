@@ -1,4 +1,4 @@
-addSbtPlugin("org.scalameta"             % "sbt-scalafmt"   % "2.5.0")
-addSbtPlugin("ch.epfl.scala"             % "sbt-scalafix"   % "0.13.0")
-addSbtPlugin("io.github.davidgregory084" % "sbt-tpolecat"   % "0.4.1")
-addSbtPlugin("com.github.sbt"            % "sbt-ci-release" % "1.12.1")
+addSbtPlugin("org.scalameta"  % "sbt-scalafmt"   % "2.6.2")
+addSbtPlugin("ch.epfl.scala"  % "sbt-scalafix"   % "0.14.10")
+addSbtPlugin("org.typelevel"  % "sbt-tpolecat"   % "0.5.7")
+addSbtPlugin("com.github.sbt" % "sbt-ci-release" % "1.12.1")
