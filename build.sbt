@@ -26,9 +26,6 @@ semanticdbVersion  := scalafixSemanticdb.revision
 
 tpolecatScalacOptions ++= Set(ScalacOptions.source3)
 Test / tpolecatExcludeOptions += ScalacOptions.warnNonUnitStatement
-// Tests pass explicit EmbeddedKafkaConfigs, and `using` at call sites doesn't compile on 2.13
-Test / scalacOptions += "-Wconf:msg=Implicit parameters should be provided with a `using` clause:s"
-
 scalacOptions ++= (CrossVersion.partialVersion(scalaVersion.value) match {
   case Some((2, 13)) => Seq("-Xsource-features:case-apply-copy-access")
   case _             => Seq.empty
