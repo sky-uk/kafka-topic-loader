@@ -3,14 +3,12 @@ lazy val scala213               = "2.13.16"
 lazy val supportedScalaVersions = List(scala3, scala213)
 lazy val scmUrl                 = "https://github.com/sky-uk/kafka-topic-loader"
 
-name                   := "kafka-topic-loader"
-organization           := "uk.sky"
-description            := "Reads the contents of provided Kafka topics"
-sonatypeCredentialHost := "s01.oss.sonatype.org"
-sonatypeRepository     := "https://s01.oss.sonatype.org/service/local"
-homepage               := Some(url(scmUrl))
-licenses               := List("BSD New" -> url("https://opensource.org/licenses/BSD-3-Clause"))
-developers             := List(
+name         := "kafka-topic-loader"
+organization := "uk.sky"
+description  := "Reads the contents of provided Kafka topics"
+homepage     := Some(url(scmUrl))
+licenses     := List("BSD New" -> url("https://opensource.org/licenses/BSD-3-Clause"))
+developers   := List(
   Developer(
     "Sky UK OSS",
     "Sky UK OSS",
@@ -77,4 +75,4 @@ addCommandAlias("checkFmt", "scalafmtCheckAll; scalafmtSbtCheck")
 addCommandAlias("runFmt", "scalafmtAll; scalafmtSbt")
 
 addCommandAlias("prBuild", "checkFmt; checkFix; +test")
-addCommandAlias("cdBuild", "prBuild")
+addCommandAlias("cdBuild", "prBuild; ci-release")
