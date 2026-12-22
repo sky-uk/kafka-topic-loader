@@ -90,12 +90,14 @@ trait TopicLoader extends LazyLogging {
       topics: NonEmptyList[String],
       maybeConsumerSettings: Option[ConsumerSettings[Array[Byte], Array[Byte]]] = None
   )(implicit system: ActorSystem): Source[ConsumerRecord[K, V], (Future[Done], Future[Consumer.Control])] = {
+    import system.dispatcher
+
     val config            = Config.loadOrThrow(system.settings.config).topicLoader
     val logOffsetsF       = logOffsetsForTopics(topics, LoadAll, config, maybeConsumerSettings)
     val postLoadingSource = Source.futureSource(logOffsetsF.map { logOffsets =>
       val highestOffsets = logOffsets.map { case (p, o) => p -> o.highest }
       kafkaSource[K, V](highestOffsets, config, maybeConsumerSettings)
-    }(system.dispatcher))
+    })
 
     load[K, V](logOffsetsF, config, maybeConsumerSettings)
       .watchTermination()(Keep.right)
@@ -146,7 +148,7 @@ trait TopicLoader extends LazyLogging {
 
     Future {
       withStandaloneConsumer(consumerSettings(maybeConsumerSettings, config)) { c =>
-        val offsets          = offsetsFrom(f(c)) _
+        val offsets          = offsetsFrom(f(c))(_)
         val beginningOffsets = offsets(c.beginningOffsets)
         val endOffsets       = strategy match {
           case LoadAll       => offsets(c.endOffsets)
@@ -165,6 +167,7 @@ trait TopicLoader extends LazyLogging {
       config: TopicLoaderConfig,
       maybeConsumerSettings: Option[ConsumerSettings[Array[Byte], Array[Byte]]]
   )(implicit system: ActorSystem): Source[ConsumerRecord[K, V], Future[Consumer.Control]] = {
+    import system.dispatcher
 
     def topicDataSource(offsets: Map[TopicPartition, LogOffsets]): Source[ConsumerRecord[K, V], Consumer.Control] = {
       offsets.foreach { case (partition, offset) => logger.info(s"${offset.show} for $partition") }
@@ -189,12 +192,10 @@ trait TopicLoader extends LazyLogging {
               logger.error(s"Error occurred while loading data from ${offsets.keys.show}", _),
               _ => logger.info(s"Successfully loaded data from ${offsets.keys.show}")
             )
-          )(system.dispatcher)
+          )
           mat
         }
     }
-
-    import system.dispatcher
 
     Source.futureSource {
       logOffsets.map(topicDataSource)

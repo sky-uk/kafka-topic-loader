@@ -1,6 +1,6 @@
 import org.typelevel.scalacoptions.ScalacOptions
 
-lazy val scala3                 = "3.3.9"
+lazy val scala3                 = "3.9.0"
 lazy val scala213               = "2.13.18"
 lazy val supportedScalaVersions = List(scala3, scala213)
 lazy val scmUrl                 = "https://github.com/sky-uk/kafka-topic-loader"
@@ -26,6 +26,8 @@ semanticdbVersion  := scalafixSemanticdb.revision
 
 tpolecatScalacOptions ++= Set(ScalacOptions.source3)
 Test / tpolecatExcludeOptions += ScalacOptions.warnNonUnitStatement
+// Tests pass explicit EmbeddedKafkaConfigs, and `using` at call sites doesn't compile on 2.13
+Test / scalacOptions += "-Wconf:msg=Implicit parameters should be provided with a `using` clause:s"
 
 scalacOptions ++= (CrossVersion.partialVersion(scalaVersion.value) match {
   case Some((2, 13)) => Seq("-Xsource-features:case-apply-copy-access")
