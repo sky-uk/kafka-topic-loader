@@ -1,5 +1,5 @@
 lazy val scala3                 = "3.3.1"
-lazy val scala213               = "2.13.10"
+lazy val scala213               = "2.13.16"
 lazy val supportedScalaVersions = List(scala3, scala213)
 lazy val scmUrl                 = "https://github.com/sky-uk/kafka-topic-loader"
 
@@ -26,9 +26,21 @@ semanticdbVersion  := scalafixSemanticdb.revision
 
 tpolecatScalacOptions ++= Set(ScalacOptions.source3)
 
+scalacOptions ++= (CrossVersion.partialVersion(scalaVersion.value) match {
+  case Some((2, 13)) => Seq("-Xsource-features:case-apply-copy-access")
+  case _             => Seq.empty
+})
+
 ThisBuild / scalacOptions ++= Seq("-explaintypes", "-Wconf:msg=annotation:silent")
 
-ThisBuild / scalafixDependencies += Dependencies.Plugins.organizeImports
+sys.env.get("SBT_MAVEN_MIRROR_URL") match {
+  case Some(mirror) =>
+    Seq(
+      ThisBuild / resolvers += "build mirror" at mirror,
+      ThisBuild / scalafixResolvers := Nil
+    )
+  case _            => Seq.empty
+}
 
 /** Scala 3 doesn't support two rules yet - RemoveUnused and ProcedureSyntax. So we require a different scalafix config
   * for Scala 3

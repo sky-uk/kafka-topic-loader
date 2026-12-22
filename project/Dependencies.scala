@@ -2,10 +2,6 @@ import sbt._
 
 object Dependencies {
 
-  object Plugins {
-    val organizeImports = "com.github.liancheng" %% "organize-imports" % "0.6.0"
-  }
-
   object Pekko {
     private val version = "1.1.3"
     val stream          = "org.apache.pekko" %% "pekko-stream"           % version cross CrossVersion.for3Use2_13
