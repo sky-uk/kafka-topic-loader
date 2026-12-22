@@ -161,15 +161,15 @@ class TopicLoaderIntSpec extends IntegrationSpecBase {
           .create(system, new ByteArrayDeserializer, new ByteArrayDeserializer)
           .withBootstrapServers(s"localhost:${secondKafkaConfig.kafkaPort}")
 
-        EmbeddedKafka.start()(secondKafkaConfig)
+        EmbeddedKafka.start()(using secondKafkaConfig)
 
         withRunningKafka {
 
           createCustomTopics(topics)
-          createCustomTopics(topics)(secondKafkaConfig)
+          createCustomTopics(topics)(using secondKafkaConfig)
 
-          publishToKafka(testTopic1, forTopic1)(secondKafkaConfig, stringSerializer, stringSerializer)
-          publishToKafka(testTopic2, forTopic2)(secondKafkaConfig, stringSerializer, stringSerializer)
+          publishToKafka(testTopic1, forTopic1)(using secondKafkaConfig, stringSerializer, stringSerializer)
+          publishToKafka(testTopic2, forTopic2)(using secondKafkaConfig, stringSerializer, stringSerializer)
 
           val loadedRecords       = TopicLoader.load[String, String](topics, LoadAll).runWith(Sink.seq).futureValue
           val secondLoadedRecords =

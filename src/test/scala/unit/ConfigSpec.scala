@@ -36,7 +36,7 @@ class ConfigSpec extends UnitSpecBase {
           .withProperty("test", "testing")
 
       val result: ConsumerSettings[Array[Byte], Array[Byte]] =
-        consumerSettings(testSettings.some, config.topicLoader)(system)
+        consumerSettings(testSettings.some, config.topicLoader)(using system)
 
       result.properties("test") shouldBe "testing"
     }
@@ -44,7 +44,7 @@ class ConfigSpec extends UnitSpecBase {
     "use default ConsumerSettings if given None for maybeConsumerSettings" in {
       val config = Config.loadOrThrow(system.settings.config)
 
-      val result: ConsumerSettings[Array[Byte], Array[Byte]] = consumerSettings(None, config.topicLoader)(system)
+      val result: ConsumerSettings[Array[Byte], Array[Byte]] = consumerSettings(None, config.topicLoader)(using system)
 
       result.properties.get("test") shouldBe None
     }

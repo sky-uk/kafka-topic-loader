@@ -85,7 +85,7 @@ abstract class IntegrationSpecBase extends UnitSpecBase {
     def createCustomTopics(topics: NonEmptyList[String], partitions: Int = testTopicPartitions)(implicit
         config: EmbeddedKafkaConfig
     ): Unit =
-      topics.toList.foreach(createCustomTopic(_, partitions = partitions)(config))
+      topics.toList.foreach(createCustomTopic(_, partitions = partitions)(using config))
 
     /*
      * Note: Compaction is only triggered if messages are published as a separate statement.
