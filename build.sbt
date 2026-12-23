@@ -64,13 +64,6 @@ Global / onChangedBuildSource := ReloadOnSourceChanges
 
 libraryDependencies ++= Dependencies.all
 
-excludeDependencies ++= {
-  CrossVersion.partialVersion(scalaVersion.value) match {
-    case Some((3, _)) => Dependencies.scala3Exclusions
-    case _            => Seq.empty
-  }
-}
-
 addCommandAlias("checkFix", "scalafixAll --check OrganizeImports; scalafixAll --check")
 addCommandAlias("runFix", "scalafixAll OrganizeImports; scalafixAll")
 addCommandAlias("checkFmt", "scalafmtCheckAll; scalafmtSbtCheck")
